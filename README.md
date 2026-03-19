@@ -1,69 +1,196 @@
-%PDF-1.4
-%���� ReportLab Generated PDF document (opensource)
-1 0 obj
-<<
-/F1 2 0 R
->>
-endobj
-2 0 obj
-<<
-/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
->>
-endobj
-3 0 obj
-<<
-/Contents 7 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 6 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 /Trans <<
+# Java Web Application Deployment with Docker and Kubernetes
 
->> 
-  /Type /Page
->>
-endobj
-4 0 obj
-<<
-/PageMode /UseNone /Pages 6 0 R /Type /Catalog
->>
-endobj
-5 0 obj
-<<
-/Author (\(anonymous\)) /CreationDate (D:20260319102015+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20260319102015+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
-  /Subject (\(unspecified\)) /Title (\(anonymous\)) /Trapped /False
->>
-endobj
-6 0 obj
-<<
-/Count 1 /Kids [ 3 0 R ] /Type /Pages
->>
-endobj
-7 0 obj
-<<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 650
->>
-stream
-Gas2H;,>q#'SYH9.uo9@PtC5/da9\q*f::<:f'*V8X#6t8T$Ug`t#NkaM4@2VJSrK'IAliO2$$hF5m6`G6RXq:4]_WT.^6KI7/,ZKC/`e'^(VQliiAh35S7*fH#scNnb!1_bANal',=Dac'rrokL1,G`EMTn:SP+U3$S-eaS$AmMt1HIj?VfP/5cf^5sd8$QjS'o*c`21RIm.o7W,94X'ZTlL#W4_.D3iS9)U(g3'W@.?.n*_#>Y(Pn<57b=/oIqm^)=_gU]_EfD3O5Aio-=@'5MSu?m*\h2j'0:gqM<&KW:GjFbB;MH=4=jBH6HPpIai%_QCD,\@ZQ6Z!_C%^O0&!C6WTsTo;"Ykjm`CmYlgO5Wd^Ws'hMT`B'lm/XRa'.G+Uo!P.q(0_94bu0+h4&,j^X9EVJ>qSCT4hPmrg)o8BEpF$0i]c-Glj=5r<LM]Of7nVQNsd&6;/d@We:IlHY7tI4p]qi;8SqMWRY!IF\A$XpP"?D_.21rmA)oTnXDA-Q[=Yp=_'#8G>SM^XuXQCL)@r`BFZrA[d5LKR`bEMpau&;[7fK=>aepH\i[EQcD>X_6VI!n1tA5[6Hk\#:klKVU=.5/Ms',P^Z*T7B'N?P$eN*Y=t=G$1Nt6,gnmp9"Sq#mqZe[!;Xa~>endstream
-endobj
-xref
-0 8
-0000000000 65535 f 
-0000000061 00000 n 
-0000000092 00000 n 
-0000000199 00000 n 
-0000000402 00000 n 
-0000000470 00000 n 
-0000000750 00000 n 
-0000000809 00000 n 
-trailer
-<<
-/ID 
-[<6f5e4c3f0dadd2d7a406c06c91e83db9><6f5e4c3f0dadd2d7a406c06c91e83db9>]
-% ReportLab generated PDF document -- digest (opensource)
+## Project Overview
 
-/Info 5 0 R
-/Root 4 0 R
-/Size 8
->>
-startxref
-1549
-%%EOF
-# Kubernetes_assignment
+This project shows how to run a simple **Java web application** using
+**Docker** and **Kubernetes**.
+
+The application is built using **Maven**, packaged as a **WAR file**,
+placed inside a **Tomcat container**, and then deployed to a
+**Kubernetes cluster**.
+
+This project helps beginners understand how modern applications are
+deployed using containers.
+
+------------------------------------------------------------------------
+
+## Technologies Used
+
+-   Java (Servlet)
+-   Maven
+-   Apache Tomcat
+-   Docker
+-   Kubernetes
+-   Minikube
+-   kubectl
+
+------------------------------------------------------------------------
+
+## Project Structure
+
+    k8s_project_new/
+    │
+    ├── pom.xml
+    ├── Dockerfile
+    ├── deployment.yaml
+    ├── service.yaml
+    ├── README.md
+    │
+    └── src/
+        └── main/
+            ├── java/com/sap/docker/MainServlet.java
+            └── webapp/WEB-INF/web.xml
+
+------------------------------------------------------------------------
+
+## Prerequisites
+
+Make sure these tools are installed:
+
+-   Java JDK
+-   Maven
+-   Docker
+-   Minikube
+-   kubectl
+
+Check installation:
+
+    java -version
+    mvn -version
+    docker --version
+    kubectl version --client
+    minikube version
+
+------------------------------------------------------------------------
+
+# How to Run the Project
+
+## 1. Clone the Repository
+
+    git clone <your-repository-url>
+    cd k8s_project_new
+
+------------------------------------------------------------------------
+
+## 2. Build the Application
+
+This will create the **WAR file**.
+
+    mvn clean package
+
+The WAR file will be created inside:
+
+    target/
+
+------------------------------------------------------------------------
+
+## 3. Build the Docker Image
+
+    docker build -t java-k8s-app .
+
+Check if the image was created:
+
+    docker images
+
+------------------------------------------------------------------------
+
+## 4. Test the Docker Container
+
+Run the container:
+
+    docker run -p 8080:8080 java-k8s-app
+
+Open browser:
+
+    http://localhost:8080
+
+------------------------------------------------------------------------
+
+## 5. Start Minikube
+
+    minikube start
+
+Allow Docker to use Minikube environment:
+
+    eval $(minikube docker-env)
+
+Rebuild the image inside Minikube:
+
+    docker build -t java-k8s-app .
+
+------------------------------------------------------------------------
+
+## 6. Deploy the Application to Kubernetes
+
+Run the deployment file:
+
+    kubectl apply -f deployment.yaml
+
+Check pods:
+
+    kubectl get pods
+
+------------------------------------------------------------------------
+
+## 7. Create the Kubernetes Service
+
+    kubectl apply -f service.yaml
+
+Check the service:
+
+    kubectl get svc
+
+------------------------------------------------------------------------
+
+## 8. Access the Application
+
+Run:
+
+    minikube service java-app-service
+
+Or get the Minikube IP:
+
+    minikube ip
+
+Then open:
+
+    http://<minikube-ip>:30007
+
+------------------------------------------------------------------------
+
+## Useful Kubernetes Commands
+
+Check pods:
+
+    kubectl get pods
+
+Check deployments:
+
+    kubectl get deployments
+
+Check services:
+
+    kubectl get svc
+
+View logs:
+
+    kubectl logs <pod-name>
+
+Delete resources:
+
+    kubectl delete -f deployment.yaml
+    kubectl delete -f service.yaml
+
+------------------------------------------------------------------------
+
+## Result
+
+The Java web application will run inside Docker containers managed by
+Kubernetes and will be accessible from the browser.
+
+------------------------------------------------------------------------
+
+## Author
+
+Created as a learning project to understand **Docker and Kubernetes
+deployment**.
